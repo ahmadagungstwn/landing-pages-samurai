@@ -1,0 +1,63 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;600;800&family=Noto+Serif+JP:wght@700&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-primary: #daa520;
+  --color-primary-foreground: #ffffff;
+  --color-background-light: #f4f4f5;
+  --color-background-dark: #0a0a0a;
+
+  --color-background: var(--color-background-dark);
+  --color-foreground: #ffffff;
+
+  --font-display: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+  --font-japanese: "Noto Serif JP", serif;
+
+  --radius: 0.5rem;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    @apply border-white/10;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background-dark text-white font-sans overflow-x-hidden min-h-screen antialiased;
+  }
+}
+
+/* Petal animation */
+@keyframes drift {
+  0% {
+    transform: translateY(-10%) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.petal {
+  position: absolute;
+  background: linear-gradient(45deg, #e91e63, #880e4f);
+  border-radius: 50% 0 50% 50%;
+  pointer-events: none;
+  z-index: 10;
+}
